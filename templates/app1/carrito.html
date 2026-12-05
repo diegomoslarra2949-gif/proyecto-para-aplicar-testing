@@ -1,0 +1,31 @@
+{% extends 'app1/base.html' %}
+{% block titulo %}Carrito{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+    <h1>Mi carrito</h1>
+    {% if lineas %}
+    <table>
+        <thead>
+            <tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody>
+            {% for linea in lineas %}
+            <tr>
+                <td>{{ linea.producto.nombre }}</td>
+                <td>{{ linea.cantidad }}</td>
+                <td>$ {{ linea.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="total">Total: $ {{ total }}</p>
+    <form action="{% url 'vaciar_carrito' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="boton boton-sec">Vaciar carrito</button>
+    </form>
+    {% else %}
+    <p>Tu carrito está vacío.</p>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'login.css' %}">{% endblock %}
+
+{% block contenido %}
+<main class="acceso">
+    <section class="acceso-marca">
+        <h1>Tu tienda, a un clic.</h1>
+        <p>Entra con tu usuario para ver los productos y armar tu carrito.</p>
+    </section>
+
+    <section class="acceso-form">
+        <h2>Iniciar sesión</h2>
+        {% if error %}<div class="alerta alerta-error">{{ error }}</div>{% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <label for="id_username">Usuario</label>
+            <input type="text" name="username" id="id_username" autofocus required>
+            <label for="id_password">Contraseña</label>
+            <input type="password" name="password" id="id_password" required>
+            <button type="submit" class="boton">Ingresar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

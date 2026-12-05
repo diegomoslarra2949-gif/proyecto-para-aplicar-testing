@@ -1,0 +1,34 @@
+{% extends 'app1/base.html' %}
+{% block titulo %}Productos{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+    <h1>Productos</h1>
+    <p class="suave">{{ productos|length }} disponibles</p>
+    <div class="grid">
+        {% for producto in productos %}
+        <article class="tarjeta">
+            {% if producto.imagen %}
+            <img class="ficha-img" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+            {% else %}
+            <div class="ficha">{{ producto.nombre|first|upper }}</div>
+            {% endif %}
+            <div class="tarjeta-cuerpo">
+                <h2>{{ producto.nombre }}</h2>
+                <p class="precio">$ {{ producto.precio }}</p>
+                <p class="stock">
+                    {% if producto.stock <= 3 %}Quedan {{ producto.stock }}{% else %}Disponible{% endif %}
+                </p>
+                <form action="{% url 'agregar_al_carrito' producto.id %}" method="post">
+                    {% csrf_token %}
+                    <input type="number" name="cantidad" value="1" min="1" aria-label="Cantidad">
+                    <button type="submit" class="boton">Agregar al carrito</button>
+                </form>
+            </div>
+        </article>
+        {% empty %}
+        <p>Aún no hay productos. Créalos desde el panel admin.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

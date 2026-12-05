@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Tienda{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    {% block css %}{% endblock %}
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <header class="barra">
+        <a class="marca" href="{% url 'tienda' %}">Mi tienda</a>
+        <a href="{% url 'ver_carrito' %}">Carrito</a>
+        <span class="usuario">{{ user.username }}</span>
+        <form action="{% url 'cerrar_sesion' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="boton boton-sec">Salir</button>
+        </form>
+    </header>
+    {% endif %}
+
+    {% if messages %}
+        {% for mensaje in messages %}
+        <div class="alerta alerta-{{ mensaje.tags }}">{{ mensaje }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block contenido %}{% endblock %}
+</body>
+</html>
